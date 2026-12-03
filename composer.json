@@ -1,0 +1,40 @@
+{
+    "name": "gaby/php-ddd-base",
+    "description": "Base PHP 8.2 + Slim 4 + DDD liviano (API, CMS y sitio, MySQL)",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "lcobucci/jwt": "^5.0",
+        "nyholm/psr7": "^1.8",
+        "nyholm/psr7-server": "^1.1",
+        "php-di/php-di": "^7.0",
+        "ramsey/uuid": "^4.7",
+        "robmorgan/phinx": "^0.16",
+        "slim/slim": "^4.14"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Gaby\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Gaby\\Tests\\": "src/tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "pest"
+    }
+}
