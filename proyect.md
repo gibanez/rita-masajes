@@ -7,17 +7,17 @@
 
 ## Identidad
 
-- **Nombre:** php-ddd-base
-- **Descripción:** base/MVP de backend PHP 7.4 + Slim 4 + DDD liviano, con CMS (login + CRUD de páginas) y sitio público (home / about / contact).
-- **Estado:** prototipo funcional (se usa como plantilla para forks).
-- **Repositorio:** https://github.com/gibanez/php-ddd-base (público)
+- **Nombre:** Rita Masajes & Bienestar
+- **Descripción:** landing page para los servicios de masajes de Rita, con reservas por WhatsApp, sobre un backend PHP 7.4 + Slim 4 + DDD liviano.
+- **Estado:** landing lista para publicar y API base disponible.
+- **Repositorio:** https://github.com/gibanez/rita-masajes
 
 ## Stack
 
 - **PHP:** objetivo 7.4 (`config.platform` en `composer.json`); probado localmente en PHP 8.5.
 - **Base de datos:** SQLite (`storage/database.sqlite`), migrada con Phinx.
-- **Frontends:** HTML + CSS + JS sin build (sitio en `public/`, CMS en `public/admin/`).
-- **Hosting / deploy:** `php -S localhost:9980 -t public` para desarrollo; Apache con `public/.htaccess` para producción.
+- **Frontend:** HTML + CSS sin build. La landing se sirve desde el módulo `Site`; no hay SPA ni CMS.
+- **Hosting / deploy:** `php -S localhost:9000 -t public` para desarrollo; Apache con `public/.htaccess` para producción.
 
 ## Módulos
 
@@ -25,39 +25,39 @@
 | --- | --- | --- | --- |
 | `Auth` | `POST /api/auth/login` | – | listo (JWT HS256) |
 | `Admin` | – | `Admin` | listo (repositorio + seed) |
-| `Page` | `/api/pages` (protegido) y `/api/public/pages/{slug}` | `Page` | listo (CRUD + lectura pública) |
 | `Inquiry` | `POST /api/inquiries` y `GET /api/inquiries` (protegido) | `Inquiry` | listo |
 
 Rutas de salud: `GET /api/ping`.
+
+El módulo `Page` y su CMS fueron removidos de este fork: la landing es estática y no administra contenido desde la base.
 
 ## Autenticación
 
 - `POST /api/auth/login` recibe `{ email, password }` y devuelve `{ token, admin }`.
 - Token JWT HS256 firmado con `JWT_SECRET`, con `sub` = id del admin y vencimiento `JWT_TTL`.
-- `JwtAuthMiddleware` protege las rutas de escritura de `Page` y el listado de `Inquiry`.
-- El CMS guarda el token en `localStorage` (`cms_token`) y lo manda como `Authorization: Bearer …`.
+- `JwtAuthMiddleware` protege el listado de `Inquiry`.
 - Usuario semilla de desarrollo: `admin@example.com` / `admin1234`.
 
-## Frontends / apps
+## Frontend
 
-- **Sitio** (`src/Apps/Site/Infrastructure/Views`): `home.html`, `about.html`, `contact.html`, servidos por `SiteController`. Home carga `GET /api/public/pages/home`; el contacto hace `POST /api/inquiries`.
-- **CMS** (`public/admin/`): página estática con `admin.js`. Login, listado, alta/edición y borrado de páginas.
-- Assets del sitio en `public/assets/` (`site.css`, `site.js`).
+- **Landing** (`src/Apps/Site/Infrastructure/Views/home.html`): una sola página con navegación por anclas (`#inicio`, `#servicios`, `#gabinete`, `#contacto`).
+- **Estilos** (`public/assets/landing.css`): paleta azul/celeste/rosa, layout responsive y tarjetas de servicios.
+- **Conversión:** todos los llamados a la acción abren WhatsApp con mensajes precargados al `5493815791769`.
+- **Sin dependencias externas:** el logo y los íconos son SVG inline; no hay imágenes ni fuentes remotas.
+- No hay panel de administración. La API de `Inquiry` queda disponible para una futura integración del formulario de contacto.
 
 ## Base de datos y migraciones propias
 
 - `admins`: `id` (UUID), `name`, `email` único, `password_hash`, `status`.
-- `pages`: `id` (UUID), `slug` único, `title`, `body`, `status`.
 - `inquiries`: `id` (UUID), `name`, `email`, `message`, `created_at`.
-- Semillas: un admin de desarrollo y las páginas `home`, `about`, `contact`.
+- Semilla: un admin de desarrollo.
 - Comandos: `vendor/bin/phinx migrate`, `vendor/bin/phinx rollback`, `vendor/bin/phinx status`.
 
 ## Decisiones y patrones propios
 
-- El CMS es **vanilla JS** a propósito: cero build, se abre en `/admin/` y consume la API con `fetch`.
-- El sitio también es estático salvo la home, que se hidrata desde la API.
-- El slug se normaliza en el controller (`strtolower`, espacios → `-`, solo `[a-z0-9-]`).
-- `Page::STATUS_ACTIVE` / `STATUS_INACTIVE`; la ruta pública devuelve 404 si la página está inactiva.
+- La landing se renderiza con `SiteController` y `home.html` para conservar el mismo entry point de Slim que la API.
+- El CSS de la landing se copió del diseño entregado y se referencia con ruta absoluta (`/assets/landing.css`), para que funcione tanto en `/` como en cualquier deploy con document root en `public/`.
+- El sitio es de una sola página: no hay rutas `/about` ni `/contact`; el contacto se resuelve por WhatsApp.
 - `ext-sodium` se declara en `config.platform` de Composer porque el PHP local no la trae; HS256 no la usa.
 
 ## Deploy
@@ -72,13 +72,11 @@ Rutas de salud: `GET /api/ping`.
 - `lcobucci/jwt 4.3`: `ValidAt` recibe un `Lcobucci\Clock\Clock`, no un `DateTimeImmutable`; usar `new ValidAt(SystemClock::fromUTC())`.
 - En el PHP local de esta máquina falta `ext-zip`: Composer cae a clonar cada paquete (lento). Correr `php -d extension=zip C:\composer\composer.phar install` o habilitar `extension=zip` en el `php.ini`.
 - `php -S` no lee `.htaccess`: las rutas caen al `index.php` por el fallback del servidor embebido.
-- El sitio vive en `public/`; el CMS en `public/admin/`. No moverlos sin ajustar las rutas de los assets.
 - `APP_DEBUG=true` muestra el detalle de las excepciones: apagarlo en producción.
-- Si se cambia el usuario semilla, actualizar también la leyenda del login del CMS.
+- Si se cambia el usuario semilla, actualizar también la documentación.
 
 ## Pendientes
 
-- [ ] Marcar el repo como template en GitHub (Settings → Template repository).
-- [ ] Agregar tests de integración HTTP (hoy hay tests de dominio/aplicación con Pest).
-- [ ] Sumar un módulo de usuarios/administradores con CRUD (hoy el admin solo se siembra).
+- [ ] Definir si el formulario de contacto se integra a `POST /api/inquiries` o si el canal principal sigue siendo WhatsApp.
+- [ ] Agregar tests de integración HTTP para la landing y la API.
 - [ ] Reemplazar el front vanilla por Astro/Vue si el proyecto lo requiere.

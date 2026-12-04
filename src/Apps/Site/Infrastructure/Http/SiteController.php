@@ -14,16 +14,6 @@ final class SiteController
         return $this->render($response, 'home.html');
     }
 
-    public function about(Request $request, Response $response): Response
-    {
-        return $this->render($response, 'about.html');
-    }
-
-    public function contact(Request $request, Response $response): Response
-    {
-        return $this->render($response, 'contact.html');
-    }
-
     private function render(Response $response, string $view): Response
     {
         $file = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'Views' . DIRECTORY_SEPARATOR . $view;

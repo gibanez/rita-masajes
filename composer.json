@@ -1,6 +1,6 @@
 {
-    "name": "gaby/php-ddd-base",
-    "description": "Base PHP 7.4 + Slim 4 + DDD liviano (API, CMS y sitio)",
+    "name": "gibanez/rita-masajes",
+    "description": "Landing de Rita Masajes & Bienestar con API PHP 7.4 + Slim 4",
     "type": "project",
     "license": "MIT",
     "require": {

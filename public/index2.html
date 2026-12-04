@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rita | Masajes & Bienestar</title>
+    <meta name="description" content="Masajes descontracturantes y relajantes en gabinete fijo. Turnos por WhatsApp al 3815 79-1769.">
+    <style>
+/* ==========================================================================
+   GUÍA DE ESTILOS Y PALETA DE COLORES - RITA MASAJES & BIENESTAR
+   - Azul Profundo: #1E4E79
+   - Celeste Suave: #A2D2FF
+   - Rosa Pastel:   #F4ACB7
+   - Blanco Cálido: #FAF9F6
+   ========================================================================== */
+
+:root {
+    --color-blue: #1E4E79;
+    --color-blue-dark: #153858;
+    --color-sky: #A2D2FF;
+    --color-sky-light: #E8F4FF;
+    --color-pink: #F4ACB7;
+    --color-pink-light: #FDF0F2;
+    --color-bg: #FAF9F6;
+    --color-white: #FFFFFF;
+    --color-text: #2C3E50;
+    --color-text-muted: #5A6B7C;
+    --border-radius: 16px;
+    --shadow-soft: 0 10px 30px rgba(30, 78, 121, 0.08);
+    --transition: all 0.25s ease;
+}
+
+/* Reset y Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+h1, h2, h3, .logo-text, .footer-logo {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    color: var(--color-blue);
+    line-height: 1.25;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.btn-sm {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-primary {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-blue-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--color-blue);
+    color: var(--color-blue);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-sky-light);
+}
+
+.btn-pink {
+    background-color: var(--color-pink);
+    color: var(--color-blue-dark);
+}
+
+.btn-pink:hover {
+    background-color: #ee96a4;
+    transform: translateY(-2px);
+}
+
+.btn-light {
+    background-color: var(--color-white);
+    color: var(--color-blue);
+}
+
+.btn-light:hover {
+    background-color: var(--color-sky-light);
+    transform: translateY(-2px);
+}
+
+.icon-wa {
+    width: 20px;
+    height: 20px;
+}
+
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(250, 249, 246, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(30, 78, 121, 0.1);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-blue);
+}
+
+.logo-icon {
+    width: 42px;
+    height: 28px;
+}
+
+.logo-text {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.nav-list {
+    display: flex;
+    gap: 32px;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--color-text);
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--color-blue);
+}
+
+/* Hero Section */
+.hero {
+    padding: 72px 0 88px;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    background-image:
+        linear-gradient(90deg, rgba(250, 249, 246, 0.94) 0%, rgba(250, 249, 246, 0.82) 38%, rgba(250, 249, 246, 0.35) 68%, rgba(250, 249, 246, 0.12) 100%),
+        url("/assets/hero-bg.jpg");
+    background-position: center right;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 50px;
+    background-color: var(--color-pink-light);
+    border: 1px solid var(--color-pink);
+    color: var(--color-blue);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-size: 2.75rem;
+    margin-bottom: 20px;
+}
+
+.hero-subtitle {
+    font-size: 1.125rem;
+    color: var(--color-text-muted);
+    margin-bottom: 32px;
+    max-width: 540px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.hero-card-art {
+    position: relative;
+    background-color: var(--color-white);
+    border-radius: 24px;
+    padding: 48px 36px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(162, 210, 255, 0.5);
+    overflow: hidden;
+}
+
+.circle-pink {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-color: var(--color-pink);
+    opacity: 0.45;
+}
+
+.circle-sky {
+    position: absolute;
+    bottom: -50px;
+    left: -30px;
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background-color: var(--color-sky);
+    opacity: 0.45;
+}
+
+.hero-quote-box {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.quote-title {
+    font-family: Georgia, serif;
+    font-size: 1.45rem;
+    color: var(--color-blue);
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.quote-text {
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+}
+
+.palette-dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+.dot-blue { background-color: var(--color-blue); }
+.dot-sky { background-color: var(--color-sky); }
+.dot-pink { background-color: var(--color-pink); }
+
+/* Servicios */
+.services {
+    padding: 88px 0;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 56px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--color-blue);
+    background-color: var(--color-sky-light);
+    padding: 4px 14px;
+    border-radius: 50px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 2.25rem;
+    margin-bottom: 14px;
+}
+
+.section-desc {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+.service-card {
+    background-color: var(--color-white);
+    border-radius: var(--border-radius);
+    padding: 40px 36px;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    border-top: 6px solid transparent;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+}
+
+.card-sky {
+    border-top-color: var(--color-sky);
+}
+
+.card-pink {
+    border-top-color: var(--color-pink);
+}
+
+.service-icon-wrap {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    color: var(--color-blue);
+}
+
+.service-icon-wrap svg {
+    width: 28px;
+    height: 28px;
+}
+
+.icon-bg-sky {
+    background-color: var(--color-sky-light);
+}
+
+.icon-bg-pink {
+    background-color: var(--color-pink-light);
+}
+
+.service-title {
+    font-size: 1.55rem;
+    margin-bottom: 14px;
+}
+
+.service-text {
+    color: var(--color-text-muted);
+    margin-bottom: 20px;
+}
+
+.service-benefits {
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.service-benefits li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 0.95rem;
+    color: var(--color-text);
+}
+
+.service-benefits li::before {
+    content: "•";
+    position: absolute;
+    left: 6px;
+    color: var(--color-blue);
+    font-weight: bold;
+}
+
+.service-link {
+    font-weight: 600;
+    color: var(--color-blue);
+    transition: var(--transition);
+}
+
+.service-link:hover {
+    color: var(--color-blue-dark);
+    letter-spacing: 0.3px;
+}
+
+/* Gabinete Fijo */
+.studio {
+    padding: 88px 0;
+    background-color: var(--color-white);
+    border-top: 1px solid rgba(30, 78, 121, 0.08);
+    border-bottom: 1px solid rgba(30, 78, 121, 0.08);
+}
+
+.studio-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.studio-text {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 32px;
+}
+
+.features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.feature-badge {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.badge-blue {
+    background-color: var(--color-blue);
+    color: var(--color-white);
+}
+
+.badge-sky {
+    background-color: var(--color-sky);
+    color: var(--color-blue-dark);
+}
+
+.badge-pink {
+    background-color: var(--color-pink);
+    color: var(--color-blue-dark);
+}
+
+.feature-item h4 {
+    font-size: 1.1rem;
+    color: var(--color-blue);
+    margin-bottom: 4px;
+}
+
+.feature-item p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+.highlight-box {
+    background: linear-gradient(160deg, var(--color-blue) 0%, var(--color-blue-dark) 100%);
+    color: var(--color-white);
+    padding: 40px 32px;
+    border-radius: 24px;
+    box-shadow: var(--shadow-soft);
+    text-align: center;
+}
+
+.highlight-box h3 {
+    color: var(--color-white);
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+}
+
+.highlight-box p {
+    color: var(--color-sky-light);
+    margin-bottom: 28px;
+    font-size: 0.98rem;
+}
+
+.phone-display {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(162, 210, 255, 0.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.phone-display span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--color-sky);
+    margin-bottom: 4px;
+}
+
+.phone-display strong {
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+/* CTA Final */
+.cta-section {
+    padding: 72px 0;
+}
+
+.cta-banner {
+    background: linear-gradient(120deg, var(--color-sky) 0%, var(--color-pink) 100%);
+    border-radius: 24px;
+    padding: 56px 32px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+}
+
+.cta-banner h2 {
+    font-size: 2.2rem;
+    color: var(--color-blue-dark);
+    margin-bottom: 12px;
+}
+
+.cta-banner p {
+    color: var(--color-blue-dark);
+    font-size: 1.1rem;
+    margin-bottom: 28px;
+    font-weight: 500;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--color-blue-dark);
+    color: var(--color-white);
+    padding: 40px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.footer-logo {
+    color: var(--color-white);
+    font-size: 1.75rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.footer-brand p {
+    color: var(--color-sky);
+    font-size: 0.95rem;
+}
+
+.footer-contact {
+    text-align: right;
+}
+
+.footer-contact a {
+    color: var(--color-pink);
+    font-weight: 600;
+}
+
+.copyright {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 6px;
+}
+
+/* Diseño Responsivo (Tablet y Móvil) */
+@media (max-width: 900px) {
+    .hero {
+        min-height: auto;
+        background-image:
+            linear-gradient(180deg, rgba(250, 249, 246, 0.92) 0%, rgba(250, 249, 246, 0.82) 45%, rgba(250, 249, 246, 0.55) 100%),
+            url("/assets/hero-bg.jpg");
+        background-position: center;
+    }
+
+    .hero-grid,
+    .studio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: 2.25rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    .nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 48px 0 64px;
+    }
+
+    .hero-title {
+        font-size: 1.95rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-contact {
+        text-align: center;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegación -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#inicio" class="logo">
+                <svg class="logo-icon" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 4C27 14 25 22 32 34C39 22 37 14 32 4Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M32 34C21 28 16 19 19 10C25 14 29 22 32 34Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M32 34C43 28 48 19 45 10C39 14 35 22 32 34Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M32 34C17 33 8 27 8 18C15 19 23 25 32 34Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M32 34C47 33 56 27 56 18C49 19 41 25 32 34Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-text">Rita</span>
+            </a>
+
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#gabinete" class="nav-link">Gabinete</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://wa.me/5493815791769?text=Hola%20Rita,%20me%20gustar%C3%ADa%20consultar%20por%20un%20turno%20de%20masajes." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Reservar Turno
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Hero -->
+        <section id="inicio" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="badge">Masajes &amp; Bienestar</span>
+                    <h1 class="hero-title">Un espacio pensado para renovar tu cuerpo y calmar tu mente</h1>
+                    <p class="hero-subtitle">
+                        Sesiones personalizadas de masajes descontracturantes y relajantes en un gabinete fijo cálido, tranquilo y preparado para tu descanso.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="https://wa.me/5493815791769?text=Hola%20Rita,%20quiero%20reservar%20un%20turno." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <svg class="icon-wa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.461 3.484 1.336 5.008L2 22l5.164-1.352a9.922 9.922 0 0 0 4.867 1.273h.004c5.515 0 9.969-4.453 9.969-9.969A9.93 9.93 0 0 0 19.082 4.92 9.903 9.903 0 0 0 12.031 2zm5.82 14.289c-.246.695-1.43 1.336-1.984 1.414-.508.074-1.148.105-1.855-.117-.43-.137-.98-.32-1.684-.625-2.961-1.277-4.895-4.258-5.043-4.453-.148-.195-1.203-1.602-1.203-3.055 0-1.453.762-2.168 1.031-2.461.27-.293.59-.367.785-.367.195 0 .391.004.563.012.18.008.422-.07.66.504.246.59.836 2.039.91 2.188.074.148.121.32.023.516-.098.195-.148.32-.293.492-.148.172-.309.383-.441.516-.148.148-.301.309-.129.602.172.293.766 1.262 1.645 2.043 1.133 1.008 2.086 1.32 2.383 1.469.293.148.465.125.637-.074.172-.195.738-.859.934-1.152.195-.293.391-.246.66-.148.27.098 1.719.812 2.012.957.293.148.492.223.563.344.074.125.074.715-.172 1.41z"/>
+                            </svg>
+                            WhatsApp: 3815 79-1769
+                        </a>
+                        <a href="#servicios" class="btn btn-outline">Ver Servicios</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-card-art">
+                        <div class="circle-pink"></div>
+                        <div class="circle-sky"></div>
+                        <div class="hero-quote-box">
+                            <p class="quote-title">Atención Personalizada</p>
+                            <p class="quote-text">Cada sesión se adapta a tus necesidades físicas y al nivel de relajación que estás buscando.</p>
+                            <div class="palette-dots" aria-hidden="true">
+                                <span class="dot dot-blue"></span>
+                                <span class="dot dot-sky"></span>
+                                <span class="dot dot-pink"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Servicios -->
+        <section id="servicios" class="services">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Tratamientos</span>
+                    <h2 class="section-title">Nuestros Servicios</h2>
+                    <p class="section-desc">Técnicas manuales enfocadas en aliviar molestias musculares y devolverle equilibrio a tu rutina.</p>
+                </div>
+
+                <div class="services-grid">
+                    <!-- Servicio 1 -->
+                    <article class="service-card card-sky">
+                        <div class="service-icon-wrap icon-bg-sky">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                                <line x1="6" y1="1" x2="6" y2="4"/>
+                                <line x1="10" y1="1" x2="10" y2="4"/>
+                                <line x1="14" y1="1" x2="14" y2="4"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Masajes Descontracturantes</h3>
+                        <p class="service-text">
+                            Ideal para aliviar tensiones acumuladas, nudos musculares y rigidez en cuello, espalda, hombros y zona lumbar causados por el estrés o malas posturas.
+                        </p>
+                        <ul class="service-benefits">
+                            <li>Alivio profundo de sobrecargas musculares</li>
+                            <li>Mejora la movilidad y flexibilidad</li>
+                            <li>Estimula la circulación sanguínea</li>
+                        </ul>
+                        <a href="https://wa.me/5493815791769?text=Hola%20Rita,%20quiero%20consultar%20por%20un%20Masaje%20Descontracturante." target="_blank" rel="noopener noreferrer" class="service-link">
+                            Consultar turno &rarr;
+                        </a>
+                    </article>
+
+                    <!-- Servicio 2 -->
+                    <article class="service-card card-pink">
+                        <div class="service-icon-wrap icon-bg-pink">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Masajes Relajantes</h3>
+                        <p class="service-text">
+                            Movimientos suaves, fluidos y armoniosos diseñados para disminuir el estrés, calmar el sistema nervioso y brindarte una sensación integral de paz y descanso.
+                        </p>
+                        <ul class="service-benefits">
+                            <li>Reduce la ansiedad y el cansancio mental</li>
+                            <li>Favorece un descanso nocturno reparador</li>
+                            <li>Ambiente cálido con aromaterapia suave</li>
+                        </ul>
+                        <a href="https://wa.me/5493815791769?text=Hola%20Rita,%20quiero%20consultar%20por%20un%20Masaje%20Relajante." target="_blank" rel="noopener noreferrer" class="service-link">
+                            Consultar turno &rarr;
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Gabinete Fijo -->
+        <section id="gabinete" class="studio">
+            <div class="container studio-grid">
+                <div class="studio-info">
+                    <span class="section-tag">Tu lugar de calma</span>
+                    <h2 class="section-title">Atención en Gabinete Fijo</h2>
+                    <p class="studio-text">
+                        Contamos con un espacio exclusivo, higiénico y climatizado para que te desconectes por completo del ritmo diario desde el primer minuto.
+                    </p>
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-badge badge-blue">01</div>
+                            <div>
+                                <h4>Privacidad y Confort</h4>
+                                <p>Camilla profesional cómoda, ambientación tenue y música relajante.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-badge badge-sky">02</div>
+                            <div>
+                                <h4>Higiene y Cuidado</h4>
+                                <p>Protocolos estrictos de limpieza y materiales renovados en cada sesión.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-badge badge-pink">03</div>
+                            <div>
+                                <h4>Turnos Programados</h4>
+                                <p>Sin esperas, dedicando el tiempo exacto que tu bienestar merece.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="studio-highlight">
+                    <div class="highlight-box">
+                        <h3>¿Cómo reservar tu sesión?</h3>
+                        <p>Escribinos por WhatsApp para coordinar el día y horario que mejor se adapte a vos.</p>
+                        <div class="phone-display">
+                            <span>Tel / WhatsApp</span>
+                            <strong>3815 79-1769</strong>
+                        </div>
+                        <a href="https://wa.me/5493815791769?text=Hola%20Rita,%20quisiera%20coordinar%20un%20turno%20en%20el%20gabinete." target="_blank" rel="noopener noreferrer" class="btn btn-pink btn-block">
+                            Enviar mensaje ahora
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contacto / CTA Final -->
+        <section id="contacto" class="cta-section">
+            <div class="container">
+                <div class="cta-banner">
+                    <h2>Regalate un momento para vos</h2>
+                    <p>Consultá disponibilidad y promociones vigentes directamente por WhatsApp.</p>
+                    <a href="https://wa.me/5493815791769?text=Hola%20Rita,%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20turnos%20y%20valores." target="_blank" rel="noopener noreferrer" class="btn btn-light">
+                        Agendar por WhatsApp: 3815 79-1769
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">Rita</span>
+                <p>Masajes Descontracturantes y Relajantes &bull; Gabinete Fijo</p>
+            </div>
+            <div class="footer-contact">
+                <p>Turnos y consultas: <a href="https://wa.me/5493815791769" target="_blank" rel="noopener noreferrer">3815 79-1769</a></p>
+                <p class="copyright">&copy; 2026 Rita Masajes &amp; Bienestar. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
