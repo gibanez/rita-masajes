@@ -1,0 +1,26 @@
+﻿services:
+  rita-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: rita-masajes
+    restart: unless-stopped
+    ports:
+      - "8085:80"
+    environment:
+      DB_PATH: /var/www/html/storage/database.sqlite
+      JWT_SECRET: ${JWT_SECRET:?Defini JWT_SECRET en Portainer (64 hex)}
+      JWT_TTL: "3600"
+      APP_TIMEZONE: America/Argentina/Buenos_Aires
+      APP_DEBUG: "false"
+    volumes:
+      - rita_storage:/var/www/html/storage
+    networks:
+      - rita-net
+
+volumes:
+  rita_storage:
+
+networks:
+  rita-net:
+    name: rita-net

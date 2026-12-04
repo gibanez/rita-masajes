@@ -1,0 +1,14 @@
+﻿.git
+.env
+.env.*
+!.env.example
+vendor
+storage/*.sqlite
+storage/*.sqlite3
+storage/*.db
+node_modules
+*.log
+.DS_Store
+Thumbs.db
+.idea
+.vscode
