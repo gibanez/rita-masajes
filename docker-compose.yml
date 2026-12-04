@@ -1,12 +1,37 @@
 ﻿services:
-  rita-web:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: rita-masajes
+  web:
+    image: nginx:alpine
+    container_name: rita-masajes-web
     restart: unless-stopped
-    ports:
-      - "8085:80"
+    volumes:
+      - /srv/apps/rita-masajes:/var/www/html
+      - /srv/apps/rita-masajes/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+    networks:
+      - proxy_net
+      - rita_internal
+
+  php:
+    image: php:8.2-fpm-alpine
+    container_name: rita-masajes-php
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: >
+      sh -c "
+      if ! php -m | grep -q pdo_sqlite; then
+        apk add --no-cache git unzip sqlite-dev libzip-dev oniguruma-dev &&
+        docker-php-ext-install pdo_sqlite mbstring zip;
+      fi &&
+      if [ ! -f /var/www/html/vendor/autoload.php ]; then
+        curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer &&
+        composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --ignore-platform-req=ext-sodium --working-dir=/var/www/html;
+      fi &&
+      mkdir -p /var/www/html/storage &&
+      chown -R www-data:www-data /var/www/html/storage &&
+      php /var/www/html/vendor/bin/phinx migrate -e development &&
+      php-fpm
+      "
     environment:
       DB_PATH: /var/www/html/storage/database.sqlite
       JWT_SECRET: ${JWT_SECRET:?Defini JWT_SECRET en Portainer (64 hex)}
@@ -14,13 +39,11 @@
       APP_TIMEZONE: America/Argentina/Buenos_Aires
       APP_DEBUG: "false"
     volumes:
-      - rita_storage:/var/www/html/storage
+      - /srv/apps/rita-masajes:/var/www/html
     networks:
-      - rita-net
-
-volumes:
-  rita_storage:
+      - rita_internal
 
 networks:
-  rita-net:
-    name: rita-net
+  proxy_net:
+    external: true
+  rita_internal:
